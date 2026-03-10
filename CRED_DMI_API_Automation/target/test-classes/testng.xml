@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="CRED-DMI API Automation Suite" verbose="2" thread-count="1">
+
+    <parameter name="env" value="staging"/>
+
+    <!-- ── Full Regression Run ──────────────────────────────── -->
+    <test name="Full Journey - CRED DMI API Tests">
+        <classes>
+            <!-- Step 1: Application Creation -->
+            <class name="com.cred.dmi.api.tests.Step01_ApplicationCreationTest"/>
+
+            <!-- Step 3: KYC URL Generation (after dedupe callback) -->
+            <class name="com.cred.dmi.api.tests.Step03_KYCUrlGenerationTest"/>
+
+            <!-- Step 4: KYC Data Update -->
+            <class name="com.cred.dmi.api.tests.Step04_KYCDataUpdateTest"/>
+
+            <!-- Step 6: Ready For Decision -->
+            <class name="com.cred.dmi.api.tests.Step06_RFDTest"/>
+
+            <!-- Step 8: Bank Validation -->
+            <class name="com.cred.dmi.api.tests.Step08_BankValidationTest"/>
+
+            <!-- Step 9: NACH / eMandate -->
+            <class name="com.cred.dmi.api.tests.Step09_NACHTest"/>
+
+            <!-- Step 11: Ready For Conversion -->
+            <class name="com.cred.dmi.api.tests.Step11_RFCTest"/>
+
+            <!-- Steps 13-16: KFS + OTP + Signing -->
+            <class name="com.cred.dmi.api.tests.Step13To16_KFSAndOTPTest"/>
+
+            <!-- Step 18: APR Calculation -->
+            <class name="com.cred.dmi.api.tests.Step18_APRTest"/>
+
+            <!-- Callback Validations -->
+            <class name="com.cred.dmi.api.callbacks.CallbackValidationTest"/>
+        </classes>
+    </test>
+
+    <!-- ── Smoke Test (Quick validation) ────────────────────── -->
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.cred.dmi.api.tests.Step01_ApplicationCreationTest">
+                <methods>
+                    <include name="tc001_createApplicationSuccess"/>
+                </methods>
+            </class>
+            <class name="com.cred.dmi.api.tests.Step18_APRTest">
+                <methods>
+                    <include name="tc1801_aprCalculation270000"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
